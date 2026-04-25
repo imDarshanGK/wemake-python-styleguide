@@ -57,6 +57,9 @@ class SubscriptVisitor(base.BaseNodeVisitor):
         if not isinstance(node.slice, ast.Slice):
             return
 
+        if slices.is_bytes_subscript(node, self.tree):
+            return
+
         indexes: list[ast.expr | None] = []
         lower_ok = node.slice.lower is None or (
             not self._is_zero(node.slice.lower)
